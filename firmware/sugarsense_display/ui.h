@@ -180,28 +180,7 @@ static void fitText(const AAFont &f, const char *src, int maxW, char *out, size_
   }
 }
 
-// Text from outside (a network name) can carry UTF-8, and the fonts are one
-// 8-bit range whose slots above ASCII are the private glyphs: fold a curly
-// apostrophe or quote to its ASCII twin and any other sequence to one '?'.
-static void asciiLabel(const char *src, char *out, size_t n) {
-  size_t o = 0;
-  const unsigned char *p = (const unsigned char *)src;
-  while (*p && o + 1 < n) {
-    if (*p < 0x80) {
-      out[o++] = (*p >= 0x20 && *p < 0x7F) ? (char)*p : '?';
-      p++;
-      continue;
-    }
-    char rep = '?';
-    if (p[0] == 0xE2 && p[1] == 0x80 && (p[2] == 0x98 || p[2] == 0x99)) rep = '\'';
-    else if (p[0] == 0xE2 && p[1] == 0x80 && (p[2] == 0x9C || p[2] == 0x9D)) rep = '"';
-    else if (p[0] == 0xE2 && p[1] == 0x80 && (p[2] == 0x93 || p[2] == 0x94)) rep = '-';
-    out[o++] = rep;
-    p++;
-    while ((*p & 0xC0) == 0x80) p++;   // the rest of this sequence
-  }
-  out[o] = '\0';
-}
+using ss::asciiLabel;
 
 // The app's pill button: brand green with dark ink, or a quiet slate one.
 static void drawButton(const Rect &r, const char *label, bool primary) {

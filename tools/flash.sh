@@ -19,7 +19,7 @@ mkdir -p "$BUILD"
 # Library code keeps the path of its source file for its error messages. Map
 # your home folder away so the firmware file never carries your user name.
 MAP="-ffile-prefix-map=/$HOME=. -ffile-prefix-map=$HOME=."
-arduino-cli compile --fqbn "$FQBN" --build-path "$BUILD" \
+arduino-cli compile --fqbn "$FQBN" --build-path "$BUILD" --library "$HERE/../firmware/SugarSenseShared" \
   --build-property "compiler.c.extra_flags=$MAP" \
   --build-property "compiler.cpp.extra_flags=$MAP" \
   --build-property "compiler.S.extra_flags=$MAP" \

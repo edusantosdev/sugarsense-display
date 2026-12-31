@@ -19,6 +19,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 SRC = os.path.join(ROOT, "test", "host_main.cpp")
+SHARED = os.path.join(ROOT, "firmware", "SugarSenseShared", "src")
 FIXTURE = os.path.join(ROOT, "test", "fixtures", "glucose-change-cases.json")
 # Sugar Sense keeps a master copy of this fixture for all its apps. When this
 # folder sits next to it, the two must carry the same constants and cases; on
@@ -29,7 +30,7 @@ MASTER = os.path.abspath(os.path.join(ROOT, "..", "tools", "fixtures", "glucose-
 def build(workdir):
     exe = os.path.join(workdir, "host")
     subprocess.run(["c++", "-std=c++17", "-O1", "-Wall", "-Wextra", "-Wno-unused-function",
-                    "-o", exe, SRC], check=True)
+                    "-I", SHARED, "-o", exe, SRC], check=True)
     return exe
 
 
